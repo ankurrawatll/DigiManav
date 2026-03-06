@@ -31,11 +31,8 @@ DigiManav is an AI-powered digital human platform enabling educators, doctors, f
    npm install
    ```
 
-3. Configure Environment variables:
-   Create a `.env.local` file in the root directory and add your API keys:
-   ```env
-   HEYGEN_API_KEY=your_heygen_api_key_here
-   ```
+3. Configure Environment Access:
+   *(Note: For the initial phase, all core inference—including our custom TTS engine, regional STT processors, and LLM controllers—is actively running on our local on-premise GPU clusters. No external API keys are required to test the core logic of the repository.)*
 
 4. Run the development server:
    ```bash
