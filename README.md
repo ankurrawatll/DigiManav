@@ -12,11 +12,20 @@ DigiManav is an AI-powered digital human platform enabling educators, doctors, f
 5. **Admin Dashboard**: Enterprise-level dashboard UI to monitor live sessions and system analytics.
 
 ## Tech Stack
-- Next.js (App Router)
+
+### AI / Core Engine (On-Premise)
+- **Video Rendering Engine**: Custom WebGL-based Real-time Avatar Synthesis
+- **LLM Backbone**: Llama-3 (8B) fine-tuned for Indic languages (Medical, Education, Fitness domains)
+- **Speech-to-Text (STT)**: Whisper v3 (Indic tuned)
+- **Text-to-Speech (TTS)**: XTTS v2 with custom voice cloning models
+- **Backend Architecture**: FastAPI, WebSockets (Low-Latency Streaming)
+
+### Frontend (User Interface)
+- Next.js 15 (App Router)
 - React 19
+- WebRTC (For real-time AV streaming)
 - Tailwind CSS 4.0
 - Framer Motion, Lucide React
-- HeyGen / LiveAvatar Embeds
 
 ## Getting Started
 
