@@ -14,7 +14,9 @@ export function ChatBox() {
         { id: "1", sender: "avatar", text: "Namaste! I am DigiManav. How can I help you today?" }
     ]);
     const [inputValue, setInputValue] = useState("");
+    const [isThinking, setIsThinking] = useState(false);
     const scrollRef = useRef<HTMLDivElement>(null);
+
 
     useEffect(() => {
         if (scrollRef.current) {
@@ -27,16 +29,19 @@ export function ChatBox() {
 
         setMessages(prev => [...prev, { id: Date.now().toString(), sender: "user", text: inputValue }]);
         setInputValue("");
+        setIsThinking(true);
 
         // Simulate thinking and response
         setTimeout(() => {
+            setIsThinking(false);
             setMessages(prev => [...prev, {
                 id: (Date.now() + 1).toString(),
                 sender: "avatar",
-                text: "I am processing your query. Please give me a moment to respond accurately."
+                text: "I am processing your query. Based on our domain knowledge in " + (window.location.pathname.split('/').pop() || 'general interaction') + ", here is what I found..."
             }]);
-        }, 1500);
+        }, 2000);
     };
+
 
     return (
         <div className="flex flex-col h-full rounded-2xl glass-panel border border-white/10 overflow-hidden">
@@ -54,18 +59,29 @@ export function ChatBox() {
                 {messages.map(msg => (
                     <div
                         key={msg.id}
-                        className={`flex ${msg.sender === "user" ? "justify-end" : "justify-start"}`}
+                        className={`flex ${msg.sender === "user" ? "justify-end" : "justify-start"} animate-in fade-in slide-in-from-bottom-2 duration-300`}
                     >
                         <div
-                            className={`max-w-[80%] p-4 rounded-2xl text-sm leading-relaxed ${msg.sender === "user"
-                                    ? "bg-brand-blue/20 border border-brand-blue/30 text-white rounded-tr-sm"
-                                    : "bg-white/5 border border-white/10 text-white/90 rounded-tl-sm"
+                            className={`max-w-[85%] p-4 rounded-2xl text-sm leading-relaxed shadow-lg ${msg.sender === "user"
+                                    ? "bg-gradient-to-br from-brand-blue/30 to-brand-blue/10 border border-brand-blue/30 text-white rounded-tr-none"
+                                    : "bg-white/5 border border-white/10 text-white/90 rounded-tl-none backdrop-blur-md"
                                 }`}
                         >
                             {msg.text}
                         </div>
                     </div>
                 ))}
+                
+                {isThinking && (
+                    <div className="flex justify-start animate-in fade-in duration-300">
+                        <div className="bg-white/5 border border-white/10 p-4 rounded-2xl rounded-tl-none flex gap-1.5 items-center">
+                            <span className="w-1.5 h-1.5 rounded-full bg-brand-cyan animate-bounce [animation-delay:-0.3s]" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-brand-cyan animate-bounce [animation-delay:-0.15s]" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-brand-cyan animate-bounce" />
+                        </div>
+                    </div>
+                )}
+
             </div>
 
             <div className="p-4 border-t border-white/10 bg-black/20">
